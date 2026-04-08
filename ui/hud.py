@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pygame
 
-from settings import KEY_GOLD, NEON_BLUE, PANEL_BORDER, PANEL_COLOR, TEXT_COLOR
+from settings import BG_COLOR, KEY_GOLD, NEON_BLUE, PANEL_BORDER, PANEL_COLOR, TEXT_COLOR
 
 
 class HUD:
@@ -19,35 +19,6 @@ class HUD:
         mins = int(seconds) // 60
         secs = int(seconds) % 60
         return f"{mins:02d}:{secs:02d}"
-
-    @staticmethod
-    def _draw_heart(
-        surface: pygame.Surface,
-        center: tuple[int, int],
-        filled: bool,
-    ) -> None:
-        cx, cy = center
-        fill_col = (255, 96, 112) if filled else (76, 64, 82)
-        edge_col = (255, 188, 200) if filled else (108, 94, 118)
-
-        # Heart from two lobes + bottom tip.
-        pygame.draw.circle(surface, fill_col, (cx - 5, cy - 3), 5)
-        pygame.draw.circle(surface, fill_col, (cx + 5, cy - 3), 5)
-        pygame.draw.polygon(
-            surface,
-            fill_col,
-            [(cx - 10, cy - 1), (cx + 10, cy - 1), (cx, cy + 10)],
-        )
-
-        pygame.draw.circle(surface, edge_col, (cx - 5, cy - 3), 5, 1)
-        pygame.draw.circle(surface, edge_col, (cx + 5, cy - 3), 5, 1)
-        pygame.draw.lines(
-            surface,
-            edge_col,
-            False,
-            [(cx - 10, cy - 1), (cx, cy + 10), (cx + 10, cy - 1)],
-            1,
-        )
 
     def draw(
         self,
@@ -91,11 +62,13 @@ class HUD:
         health_rect = health_text.get_rect(midtop=(int(panel_rect.left + panel_rect.width * 0.76), row_top + 2))
         surface.blit(health_text, health_rect)
 
-        hearts_start_x = health_rect.right + 20
-        hearts_y = health_rect.centery + 3
+        hearts_start_x = health_rect.right + 18
+        hearts_y = health_rect.centery + 1
         for i in range(3):
-            cx = hearts_start_x + i * 30
-            self._draw_heart(surface, (cx, hearts_y), i < health)
+            col = (255, 92, 92) if i < health else (85, 70, 85)
+            cx = hearts_start_x + i * 32
+            pygame.draw.circle(surface, col, (cx, hearts_y), 8)
+            pygame.draw.circle(surface, BG_COLOR, (cx, hearts_y), 8, 1)
 
         if objective_text:
             objective = self.objective_font.render(objective_text, True, (142, 214, 242))

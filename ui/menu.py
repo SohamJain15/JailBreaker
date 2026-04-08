@@ -105,13 +105,13 @@ class MenuUI:
 
         title_rect = self._draw_text_with_shadow(
             surface,
-            "Jail Breaker",
+            "AI Guardian",
             self.title_font,
             TEXT_COLOR,
             (panel_rect.centerx, panel_rect.top + 74),
         )
         subtitle = self.subtitle_font.render(
-            "Smart Enemy NPC Stealth Game", True, (134, 205, 238)
+            "Jail Breaker", True, (134, 205, 238)
         )
         subtitle_rect = subtitle.get_rect(center=(panel_rect.centerx, title_rect.bottom + 28))
         surface.blit(subtitle, subtitle_rect)
